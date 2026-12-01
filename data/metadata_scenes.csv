@@ -1,0 +1,4 @@
+peran_scene,misi,id_produk,tanggal_jam_utc,orbit,level_pemrosesan,persen_awan_aoi,kanal,ukuran_piksel,crs
+Sebelum (Kering),Sentinel-1,[isi ID lengkap],YYYY-MM-DD HH:MM UTC,[Ascending/Descending],GRD,N/A,VV,10m x 10m,[mis. EPSG:32647]
+Saat/Sesudah Banjir,Sentinel-1,[isi ID lengkap],YYYY-MM-DD HH:MM UTC,[Ascending/Descending],GRD,N/A,VV,10m x 10m,[mis. EPSG:32647]
+Referensi Visual (Opsional),Sentinel-2,[isi ID lengkap],YYYY-MM-DD HH:MM UTC,-,L2A,[xx%],B4-B3-B2,10m x 10m,[mis. EPSG:32647]

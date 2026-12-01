@@ -1,0 +1,27 @@
+# Raw & large satellite GeoTIFF files (simpan di Google Drive bersama)
+data/raw/*.tif
+data/raw/*.tiff
+*.SAFE/
+outputs/*.tif
+outputs/*.npy
+
+# Keep metadata, AOI, baseline, and preview PNG figures
+!data/aoi.geojson
+!data/metadata_scenes.csv
+!data/baseline_points.geojson
+!outputs/figures/*.png
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
