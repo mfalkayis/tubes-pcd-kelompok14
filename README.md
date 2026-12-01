@@ -36,7 +36,7 @@
 
 File GeoTIFF mentah berukuran besar (atau $>100\text{ MB}$) disimpan di Google Drive bersama dan **tidak** diunggah ke GitHub:
 
-- **Link Google Drive Dataset:** `[Tempel URL Folder Google Drive Kelompok 14 di sini]`
+- **Link Google Drive Dataset:** `https://drive.google.com/drive/folders/1Itrl9D8-ONT6HQ6ifydVyy5kBSNedCqw?usp=drive_link`
 - Letakkan file unduhan dari Drive ke folder lokal `data/raw/` dengan nama standar:
   - `data/raw/s1_before.tif` (Sentinel-1 VV sebelum banjir / kondisi kering)
   - `data/raw/s1_after.tif` (Sentinel-1 VV saat atau sesudah banjir)
