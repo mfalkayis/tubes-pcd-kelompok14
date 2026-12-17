@@ -8,20 +8,18 @@
 
 ## Anggota Kelompok 14 & Pembagian Peran
 
-| Nama | Peran | Tanggung Jawab |
-|---|---|---|
-| **Kayis** | Koordinator, Repo & EDA | Manajemen GitHub & Google Drive, konteks berita/rumusan masalah, `notebooks/01_eda_dataset.ipynb` |
-| **Radit** | Akuisisi Data & AOI | Pemilihan scene Sentinel-1 (orbit sama), pembuatan `data/aoi.geojson`, ekspor GeoTIFF VV asli, metadata scene & referensi Sentinel-2 |
-| **Nabil** | Pra-pemrosesan & Segmentasi | Konversi ke dB, perbandingan filter speckle (Lee, Median, Bilateral), thresholding air, morfologi, deteksi perubahan (`notebooks/02_preprocessing_segmentation.ipynb`) |
-| **Fauzan** | Baseline, Fitur & Evaluasi | Digitasi 100–200 titik/poligon baseline, perhitungan luas ($\text{km}^2$), fitur tekstur GLCM & bentuk, evaluasi metrik (`notebooks/03_features_evaluation.ipynb`) |
+| Nama | NIM | Peran | Tanggung Jawab |
+|---|---|---|---|
+| **Muhammad Farel Alkayis** | `11241053` | Koordinator, Repo & EDA | Manajemen GitHub & Google Drive, konteks berita/rumusan masalah, `notebooks/01_eda_dataset.ipynb` |
+| **Rhadyt Insan Faryabie** | `11241077` | Akuisisi Data & AOI | Pemilihan scene Sentinel-1 (orbit sama), pembuatan `data/raw/aoi.geojson`, ekspor GeoTIFF VV asli, metadata scene & referensi Sentinel-2 |
+| **Muhammad Nabil Ihyalfikra** | `11241058` | Pra-pemrosesan & Segmentasi | Konversi ke dB, perbandingan filter speckle (Lee, Median, Bilateral), thresholding air, morfologi, deteksi perubahan (`notebooks/02_preprocessing_segmentation.ipynb`) |
+| **Muhammad Fauzan Akmal** | `11241054` | Baseline, Fitur & Evaluasi | Digitasi 150–200 titik/poligon baseline, perhitungan luas ($\text{km}^2$), fitur tekstur GLCM & bentuk, evaluasi metrik (`notebooks/03_features_evaluation.ipynb`) |
 
 ---
 
 ## Rumusan Masalah Terukur
 
-> *"Berapa $\text{km}^2$ luas genangan banjir di Kecamatan [Nama Kecamatan], Kabupaten Deli Serdang pada citra Sentinel-1 tanggal [Tanggal Banjir] dibandingkan dengan kondisi kering pada tanggal [Tanggal Kering]?"*
-
-*(Lengkapi `[Nama Kecamatan]`, `[Tanggal Banjir]`, dan `[Tanggal Kering]` setelah `data/aoi.geojson` dan pasangan scene terkunci.)*
+> *"Berapa $\text{km}^2$ luas genangan banjir baru di AOI Kabupaten Deli Serdang (Kecamatan Percut Sei Tuan, Batang Kuis, sekitar Bandara Kualanamu hingga sebagian Medan Timur/Tembung) pada citra Sentinel-1C tanggal 31 Oktober 2026 dibandingkan dengan kondisi kering pada tanggal 19 Oktober 2026?"*
 
 ---
 
@@ -37,10 +35,10 @@
 File GeoTIFF mentah berukuran besar (atau $>100\text{ MB}$) disimpan di Google Drive bersama dan **tidak** diunggah ke GitHub:
 
 - **Link Google Drive Dataset:** `https://drive.google.com/drive/folders/1Itrl9D8-ONT6HQ6ifydVyy5kBSNedCqw?usp=drive_link`
-- Letakkan file unduhan dari Drive ke folder lokal `data/raw/` dengan nama standar:
-  - `data/raw/s1_before.tif` (Sentinel-1 VV sebelum banjir / kondisi kering)
-  - `data/raw/s1_after.tif` (Sentinel-1 VV saat atau sesudah banjir)
-  - `data/raw/s2_reference.tif` *(opsional, referensi visual)*
+- Letakkan file unduhan dari Drive ke folder lokal `data/raw/` (atau akses via Google Drive di Colab):
+  - `S1_Kering_20261019_VV.tif` (Sentinel-1C VV sebelum banjir / kondisi kering, `float32`, `EPSG:32647`, `1889 × 1770 px`)
+  - `S1_Banjir_20261031_VV.tif` (Sentinel-1C VV saat/sesudah banjir, `float32`, `EPSG:32647`, `1889 × 1770 px`)
+  - `S2_Kering_20260823_RGB.tif` *(referensi visual, Sentinel-2B L2A RGB `uint16`, `EPSG:32647`, `1889 × 1770 px`)*
 
 ---
 
@@ -50,9 +48,9 @@ File GeoTIFF mentah berukuran besar (atau $>100\text{ MB}$) disimpan di Google D
 
 | Peran Scene | Misi | ID Produk | Tanggal & Jam (UTC) | Orbit | Level Pemrosesan | % Awan di AOI | Kanal | Ukuran Piksel | CRS |
 |---|---|---|---|---|---|---|---|---|---|
-| Sebelum (Kering) | Sentinel-1 | `[isi ID lengkap]` | `YYYY-MM-DD HH:MM UTC` | `[Asc/Desc]` | `GRD` | `N/A` (Radar) | `VV` | `10 m × 10 m` | `[mis. EPSG:32647]` |
-| Saat/Sesudah Banjir | Sentinel-1 | `[isi ID lengkap]` | `YYYY-MM-DD HH:MM UTC` | `[Asc/Desc]` | `GRD` | `N/A` (Radar) | `VV` | `10 m × 10 m` | `[mis. EPSG:32647]` |
-| Referensi Visual *(opsional)* | Sentinel-2 | `[isi ID lengkap]` | `YYYY-MM-DD HH:MM UTC` | `-` | `L2A` | `[xx %]` | `RGB (B4,B3,B2)` | `10 m × 10 m` | `[mis. EPSG:32647]` |
+| Sebelum (Kering) | Sentinel-1C | `S1C_IW_GRDH_1SDV_20261019T231106_20261019T231135_009960_013DBC_7123.SAFE` | `2026-10-19 23:11:06 UTC` | `DESCENDING` | `IW GRD` | `N/A` (Radar) | `VV` | `10 m × 10 m` | `EPSG:32647` |
+| Saat/Sesudah Banjir | Sentinel-1C | `S1C_IW_GRDH_1SDV_20261031T231106_20261031T231135_010135_0143B1_2045.SAFE` | `2026-10-31 23:11:06 UTC` | `DESCENDING` | `IW GRD` | `N/A` (Radar) | `VV` | `10 m × 10 m` | `EPSG:32647` |
+| Referensi Visual *(opsional)* | Sentinel-2B | `S2B_MSIL2A_20260823T033529_N0512_R061_T47NME_20260823T072632.SAFE` | `2026-08-23 03:35:29 UTC` | `-` | `L2A` | `3,90%` | `RGB (B4,B3,B2)` | `10 m × 10 m` | `EPSG:32647` |
 
 ---
 
