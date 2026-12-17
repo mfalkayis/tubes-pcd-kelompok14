@@ -67,9 +67,8 @@ tubes-pcd-kelompok14/
 │   ├── metadata_scenes.csv                # Tabel metadata scene
 │   └── baseline_points.geojson            # 100-200 titik/poligon berlabel (atau .csv)
 ├── notebooks/
-│   ├── 01_eda_dataset.ipynb               # Kayis: EDA & visualisasi awal
-│   ├── 02_preprocessing_segmentation.ipynb # Nabil: dB, speckle filter, segmentasi & change detection
-│   └── 03_features_evaluation.ipynb       # Fauzan: Luas km², GLCM, regionprops, evaluasi baseline
+│   └── Tubes_PCD_Kelompok14_Banjir_DeliSerdang.ipynb  # Notebook utama end-to-end (Tahap 1–7 + Bonus ML)
+├── archive/                               # Notebook eksperimen terpisah terdahulu (01–03 & test_test)
 ├── src/                                   # Modul helper Python (opsional)
 └── outputs/
     └── figures/                           # Grafik & peta PNG (wajib beri atribusi)
